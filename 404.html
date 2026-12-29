@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connection Lost - 404</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .error-card {
+        text-align: center;
+        max-width: 600px;
+        border-color: var(--brand-color);
+        box-shadow: 0 0 40px rgba(247, 37, 133, 0.2);
+        animation: glitch 3s infinite;
+      }
+      .mc-error {
+        color: #ff5555;
+        font-family: monospace;
+        font-size: 1.1rem;
+        margin: 20px 0 40px 0;
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 85, 85, 0.3);
+        line-height: 1.6;
+      }
+      @keyframes glitch {
+        0% { transform: translate(0) }
+        1% { transform: translate(-2px, 2px) }
+        2% { transform: translate(2px, -2px) }
+        3% { transform: translate(0) }
+        100% { transform: translate(0) }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Noise Overlay -->
+    <div class="noise-overlay"></div>
+    
+    <!-- Custom Cursor Canvas -->
+    <canvas id="cursor-canvas" class="cursor-canvas"></canvas>
+
+    <!-- Background Animated Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="glass-card error-card fade-in visible">
+      <h1 style="font-size: 3rem; margin-bottom: 10px;">Connection Lost</h1>
+      <div class="mc-error">
+        Internal Exception: java.net.SocketException: Connection reset<br><br>
+        <span style="color: #ccc;">> Error 404: The chunk you are looking for has not been generated.</span>
+      </div>
+      <a href="/" class="btn primary-btn" style="display: inline-block;">Back to Hub</a>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
